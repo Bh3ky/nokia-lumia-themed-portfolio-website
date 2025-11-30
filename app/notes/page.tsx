@@ -52,7 +52,7 @@ export default function NotesPage() {
               <div className="h-1 w-12 bg-primary"></div>
               <span className="text-xs uppercase tracking-widest text-muted-foreground">Notes</span>
             </div>
-            <h1 className="text-3xl font-bold text-foreground md:text-4xl">{"> quick_thoughts"}</h1>
+            <h1 className="text-3xl font-bold text-foreground md:text-4xl">{"quick_thoughts"}</h1>
             <p className="mt-2 text-sm text-muted-foreground">Ideas, snippets, and things worth remembering</p>
           </div>
           <ThemeToggle />
