@@ -1,30 +1,35 @@
-import type { ReactNode } from "react"
-import { cn } from "@/lib/utils"
+"use client"
 
-interface StaticTileProps {
-    children: ReactNode
-    className?: string
-    size?: "small" | "medium" | "large" | "wide" | "tall"
+// components/static-tile.tsx
+import React from "react";
+import clsx from "clsx";
+
+type Props = React.PropsWithChildren<{
+    className?: string;
+    as?: "div" | "button" | "a";
+    onClick?: () => void;
+}>;
+
+export default function StaticTile({ children, className, as = "div", onClick }: Props) {
+    const base = "rounded-lg p-0 overflow-hidden shadow-sm transition-all";
+    const theme = "bg-card border border-border text-foreground"; // theme-aware classes used in your project
+    const classes = clsx(base, theme, className);
+
+    if (as === "button") {
+        return (
+        <button className={classes} onClick={onClick} type="button">
+            {children}
+        </button>
+        );
     }
 
-    export function StaticTile({ children, className, size = "medium" }: StaticTileProps) {
-    const sizeClasses = {
-        small: "col-span-1 row-span-1 aspect-square",
-        medium: "col-span-1 row-span-1 aspect-square md:col-span-2 md:row-span-2",
-        large: "col-span-2 row-span-2 aspect-square",
-        wide: "col-span-2 row-span-1",
-        tall: "col-span-1 row-span-2",
+    if (as === "a") {
+        return (
+        <a className={classes} onClick={onClick}>
+            {children}
+        </a>
+        );
     }
 
-    return (
-        <div
-        className={cn(
-            "relative overflow-hidden bg-card transition-all duration-300 hover:bg-accent",
-            sizeClasses[size],
-            className,
-        )}
-        >
-        {children}
-        </div>
-    )
+    return <div className={classes}>{children}</div>;
 }

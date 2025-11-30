@@ -176,3 +176,17 @@
 .animate-lumiaFloat {
     animation: lumiaFloat 3s ease-in-out infinite;
 }
+
+
+/* required for flip animation */
+.preserve-3d {
+    transform-style: preserve-3d;
+}
+
+.backface-hidden {
+    backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+    transform: rotateY(180deg);
+}
